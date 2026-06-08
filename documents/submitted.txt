@@ -1,0 +1,1 @@
+Data structures are used to organize and store data efficiently. String matching algorithms help in finding patterns inside large text. Students use algorithms to solve problems in computer science. Plagiarism detection helps colleges maintain academic honesty. Rabin Karp uses hashing to compare patterns efficiently.

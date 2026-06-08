@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarism Detector | String Matching Algorithms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <nav class="navbar">
+    <div class="brand">
+      <div class="logo">PD</div>
+      <div>
+        <h1>Plagiarism Detector</h1>
+        <p>DSA-powered text similarity engine</p>
+      </div>
+    </div>
+    <div class="nav-pills">
+      <span>KMP</span>
+      <span>Rabin-Karp</span>
+      <span>Shingling</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Academic integrity system</p>
+        <h2>Detect copied text with classic string matching algorithms.</h2>
+        <p class="hero-copy">Upload or paste two documents. The engine preprocesses text, applies Naive Search, KMP, Rabin-Karp, shingling, and produces a clean plagiarism report.</p>
+      </div>
+      <div class="hero-card">
+        <div class="metric-ring"><span id="heroScore">0%</span></div>
+        <p>Final plagiarism score</p>
+      </div>
+    </section>
+
+    <section class="panel grid-2">
+      <div class="input-card">
+        <div class="card-header">
+          <span class="step">01</span>
+          <h3>Original Document</h3>
+        </div>
+        <textarea id="originalText" name="original_text" placeholder="Paste original/reference document here..."></textarea>
+        <label class="file-box">
+          <input type="file" id="originalFile" accept=".txt" />
+          <span>Upload original .txt file</span>
+        </label>
+      </div>
+
+      <div class="input-card">
+        <div class="card-header">
+          <span class="step">02</span>
+          <h3>Submitted Document</h3>
+        </div>
+        <textarea id="submittedText" name="submitted_text" placeholder="Paste submitted document here..."></textarea>
+        <label class="file-box">
+          <input type="file" id="submittedFile" accept=".txt" />
+          <span>Upload submitted .txt file</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="actions">
+      <label class="slider-label">Shingle size <strong id="shingleValue">5</strong></label>
+      <input type="range" id="shingleSize" min="3" max="8" value="5" />
+      <button id="sampleBtn" class="btn secondary">Load Sample</button>
+      <button id="analyzeBtn" class="btn primary">Analyze Plagiarism</button>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="score-card">
+        <p>Final Score</p>
+        <h2 id="finalScore">0%</h2>
+        <span id="riskBadge" class="badge">Very Low</span>
+      </div>
+      <div class="stat"><p>Exact Match</p><h3 id="exactScore">0%</h3></div>
+      <div class="stat"><p>Shingling</p><h3 id="shingleScore">0%</h3></div>
+      <div class="stat"><p>Matched Words</p><h3 id="matchedWords">0</h3></div>
+    </section>
+
+    <section id="details" class="details hidden">
+      <div class="panel">
+        <h3>Highlighted Submitted Text</h3>
+        <div id="highlightedText" class="highlight-box"></div>
+      </div>
+      <div class="panel">
+        <div class="section-title">
+          <h3>Matched Content</h3>
+          <a id="downloadLink" class="download" href="#">Download Report</a>
+        </div>
+        <div id="matches" class="matches"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for DSA portfolio proof-of-work · Python Flask · String Matching Algorithms</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
